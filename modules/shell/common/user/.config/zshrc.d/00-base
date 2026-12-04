@@ -17,16 +17,3 @@ promptinit
 
 # Bind Emacs style keys to line editing
 bindkey -e
-
-# Set completions generation
-autoload -Uz compinit
-
-zstyle :compinstall filename "$HOME/.config/zshrc.d/00-base"
-
-# Reuse the cached completion dump when it is less than a day old; only pay for
-# the full rebuild once a day
-if [[ -n ${HOME}/.zcompdump(#qN.mh-24) ]]; then
-  compinit -C
-else
-  compinit
-fi

@@ -2,22 +2,53 @@ shell = "zsh"
 
 [plugins]
 
+[plugins.zsh-defer]
+github = "romkatv/zsh-defer"
+
+[templates]
+defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
+
 [plugins.lib]
-github = 'ohmyzsh/ohmyzsh'
-use = ['lib/*.zsh']
+github = "ohmyzsh/ohmyzsh"
+use = ["lib/*.zsh"]
 
 [plugins.fzf]
-github = 'ohmyzsh/ohmyzsh'
-use = ['plugins/fzf/*.zsh']
+github = "ohmyzsh/ohmyzsh"
+use = ["plugins/fzf/*.zsh"]
+apply = ["defer"]
 
 [plugins.syntax-highlight]
-github = 'zsh-users/zsh-syntax-highlighting'
+github = "zsh-users/zsh-syntax-highlighting"
+apply = ["defer"]
 
 [plugins.suggestions]
-github = 'zsh-users/zsh-autosuggestions'
+github = "zsh-users/zsh-autosuggestions"
+use = ["zsh-autosuggestions.zsh"]
 
 [plugins.completions]
-github = 'zsh-users/zsh-completions'
+github = "zsh-users/zsh-completions"
+dir = "src"
 
-[plugins.history-search]
-github = 'zsh-users/zsh-history-substring-search'
+[plugins.compinit]
+inline = """
+autoload -Uz compinit
+
+## Detects new binaries through rehashing and
+## regenerate completions for everything $fpath
+rebuild_completions() {
+  rm -f -- ${HOME}/.zcompdump*(N)
+  rehash
+  compinit
+}
+
+# Reuse the cached completion dump when it is less than 4 weeks old
+if [[ -n ${HOME}/.zcompdump(#qN.mw-4) ]]; then
+  # Just fast load, don't scan for new completions
+  compinit -C
+else
+  # Regenerate in case definitions changed and 
+  # update the modification timestamp to signal a refresh
+  compinit
+  touch "${HOME}/.zcompdump"
+fi
+"""

@@ -1,23 +1,32 @@
 # vim: set ft=sh:
 
-HISTFILE=~/.histfile
-HISTSIZE=1000
+# In memory records
+HISTSIZE=100
+
+# In disk records
 SAVEHIST=1000
+HISTFILE=~/.histfile
 
 # Ignore entries starting with spaces
 setopt HIST_IGNORE_SPACE
 
-zstyle :compinstall filename "$HOME/.zshrc"
+# Enable color and prompt customizations
+autoload -Uz colors promptinit
+colors
+promptinit
+
+# Bind Emacs style keys to line editing
+bindkey -e
+
+# Set completions generation
+autoload -Uz compinit
+
+zstyle :compinstall filename "$HOME/.config/zshrc.d/00-base"
 
 # Reuse the cached completion dump when it is less than a day old; only pay for
-# the full audit and rebuild once a day
-autoload -Uz compinit colors promptinit
+# the full rebuild once a day
 if [[ -n ${HOME}/.zcompdump(#qN.mh-24) ]]; then
   compinit -C
 else
   compinit
 fi
-colors
-promptinit
-
-bindkey -e

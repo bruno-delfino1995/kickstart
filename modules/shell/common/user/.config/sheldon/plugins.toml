@@ -1,12 +1,15 @@
 shell = "zsh"
 
+[templates]
+defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
+
 [plugins]
 
 [plugins.zsh-defer]
 github = "romkatv/zsh-defer"
 
-[templates]
-defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
+[plugins.evalcache]
+github = "mroth/evalcache"
 
 [plugins.lib]
 github = "ohmyzsh/ohmyzsh"
@@ -24,6 +27,7 @@ apply = ["defer"]
 [plugins.suggestions]
 github = "zsh-users/zsh-autosuggestions"
 use = ["zsh-autosuggestions.zsh"]
+apply = ["defer"]
 
 [plugins.completions]
 github = "zsh-users/zsh-completions"
@@ -44,11 +48,11 @@ rebuild_completions() {
 # Reuse the cached completion dump when it is less than 4 weeks old
 if [[ -n ${HOME}/.zcompdump(#qN.mw-4) ]]; then
   # Just fast load, don't scan for new completions
-  compinit -C
+  zsh-defer compinit -C
 else
   # Regenerate in case definitions changed and 
   # update the modification timestamp to signal a refresh
-  compinit
-  touch "${HOME}/.zcompdump"
+  zsh-defer compinit
+  zsh-defer touch "${HOME}/.zcompdump"
 fi
 """

@@ -1,13 +1,13 @@
 # vim: set ft=sh:
 
-# Smarter cd command
-eval "$(zoxide init zsh --cmd cd)"
-
-# Prompt
-eval "$(starship init zsh)"
-
-# Environment setup helper
-eval "$(mise activate zsh)"
-
 # Shell plugin manager
 eval "$(sheldon source)"
+
+# Smarter cd command
+zsh-defer -a _evalcache zoxide init zsh --cmd cd
+
+# Environment setup helper
+zsh-defer -a _evalcache mise activate zsh
+
+# Prompt
+_evalcache starship init zsh

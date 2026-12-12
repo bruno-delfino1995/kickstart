@@ -6,6 +6,9 @@ eval "$(sheldon source)"
 # Smarter cd command
 zsh-defer -a _evalcache zoxide init zsh --cmd cd
 
+# Smarter history
+zsh-defer -a _evalcache atuin init zsh
+
 # Environment setup helper
 zsh-defer -a _evalcache mise activate zsh
 

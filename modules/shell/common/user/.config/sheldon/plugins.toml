@@ -11,15 +11,6 @@ github = "romkatv/zsh-defer"
 [plugins.evalcache]
 github = "mroth/evalcache"
 
-[plugins.lib]
-github = "ohmyzsh/ohmyzsh"
-use = ["lib/*.zsh"]
-
-[plugins.fzf]
-github = "ohmyzsh/ohmyzsh"
-use = ["plugins/fzf/*.zsh"]
-apply = ["defer"]
-
 [plugins.syntax-highlight]
 github = "zsh-users/zsh-syntax-highlighting"
 apply = ["defer"]

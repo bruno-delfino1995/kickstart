@@ -1,12 +1,5 @@
 # vim: set ft=sh:
 
-# In memory records
-HISTSIZE=100
-
-# In disk records
-SAVEHIST=1000
-HISTFILE=~/.histfile
-
 # Ignore entries starting with spaces
 setopt HIST_IGNORE_SPACE
 
